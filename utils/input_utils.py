@@ -33,3 +33,6 @@ class InputGrid:
         self.width = len(input_data[0])
         self.grid_dict = {(y, x): input_data[y][x] for y in range(self.height) for x in range(self.width)}
         self.positions = [(py, px) for py in [-1, 0, 1] for px in [-1, 0, 1] if (px != 0 or py != 0)]
+
+    def filter_by_char(self, filter_char: str):
+        return {position for position, char in self.grid_dict.items() if char == filter_char}
