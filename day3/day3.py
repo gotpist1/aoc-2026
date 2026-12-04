@@ -3,7 +3,7 @@ from utils.input_utils import read_input, parse_input, InputGrid
 def part1(data):
     """Solve part 1 of the puzzle."""
     grid = InputGrid(parse_input(data))
-    trees = {position for position, char in grid.grid_dict.items() if char == '#'}
+    trees = grid.filter_by_char("#")
     squares = 0
     for (top, left) in trees:
         max_side = min(grid.height - 1 - top, grid.width - 1 - left)
